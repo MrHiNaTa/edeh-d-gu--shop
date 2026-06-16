@@ -4,6 +4,7 @@ interface ProductCardProps {
   name: string;
   description: string;
   price: string;
+  children?: React.ReactNode;
 }
 
 export default function Card({ name, description, price }: ProductCardProps) {
