@@ -30,10 +30,7 @@ export default function Benefits() {
                     name={benefit.title}
                     description={benefit.description}
                     price=""
-                    >
-                        <h3 className="text-lg font-semibold">{benefit.title}</h3>
-                        <p className="text-sm text-[#6B5D4F] mt-2">{benefit.description}</p>
-                    </Card>
+                    />
                     ))}
             </div>
             </section>
