@@ -1,13 +1,13 @@
-"use client"; 
+"use client";
 
 import { useState } from "react";
 import Button from "./Button";
 
 const links = [
-    { label: "Acueil", href:"#"},
-    { label: "Boutique", href:"#Boutique"},
-    { label: "Notre Histoire", href:"#Histoire"},
-    { label: "Contact", href:"#Contact"},
+    { label: "Accueil", href: "#" },
+    { label: "Boutique", href: "#Boutique" },
+    { label: "Notre Histoire", href: "#Histoire" },
+    { label: "Contact", href: "#Contact" },
 ];
 
 export default function Navbar() {
@@ -18,39 +18,46 @@ export default function Navbar() {
             <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
                 <span className="font-semibold text-lg">EDEH-DEGUE</span>
 
-                {/* Desktop */}
+                {/* Desktop links */}
                 <ul className="hidden md:flex gap-8 text-sm text-[#6B5D4F]">
                     {links.map((l) => (
                         <li key={l.label}>
-                            <a href={l.href} className="hover:text-[#2D3B2E] transition-color">
+                            <a href={l.href} className="hover:text-[#2D3B2E] transition-colors">
                                 {l.label}
-                                </a>
-                                </li>
+                            </a>
+                        </li>
                     ))}
-                    </ul>
+                </ul>
 
-                    <div className="hidden md:block">
-                        <Button variant="primary" claasName="px-4 py-2 text-sm">
-                            Mon compte </Button>
-                            </div>
-                            {/* Mobile burger */}
-                            <button className="md:hidden text-[#2D3B2E]" onClick={() => setOpen(!open)}>
-                                {open ? "X" : "☰"}
-                                </button>
-                                </div>
-                                {/* Mobile menu */}
-                                {open ? (
-                                    <div className="md:hidden bg-[#FAF7F2] px-6 pb-4 flex flex-col gap-4 text-sm">
-                                        {links.map((l) => (
-                                            <a key={l.label} href={l.href} className="text-[#6B5DD4F] hover:text-[#2D3B2E]">
-                                                {l.label}
-                                                </a>
-                                                ))}
-                                                <Button variant="primary" className="px-4 py-2 text-sm self-start">
-                                                    Mon compte</Button>
-                                                    </div>
-                                ) : null}
-                                </nav>
-                                );
-                            }
-                                
+                <div className="hidden md:block">
+                    <Button variant="primary" className="px-4 py-2 text-sm">
+                        Mon compte
+                    </Button>
+                </div>
+
+                {/* Mobile burger */}
+                <button
+                    className="md:hidden text-[#2D3B2E]"
+                    onClick={() => setOpen((s) => !s)}
+                    aria-label="Toggle menu"
+                >
+                    {open ? "✕" : "☰"}
+                </button>
+            </div>
+
+            {/* Mobile menu */}
+            {open && (
+                <div className="md:hidden bg-[#FAF7F2] px-6 pb-4 flex flex-col gap-4 text-sm">
+                    {links.map((l) => (
+                        <a key={l.label} href={l.href} className="text-[#6B5D4F] hover:text-[#2D3B2E]">
+                            {l.label}
+                        </a>
+                    ))}
+                    <Button variant="primary" className="px-4 py-2 text-sm self-start">
+                        Mon compte
+                    </Button>
+                </div>
+            )}
+        </nav>
+    );
+}
